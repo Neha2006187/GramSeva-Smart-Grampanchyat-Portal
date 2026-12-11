@@ -1,0 +1,40 @@
+```html
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Notice</title>
+</head>
+<body>
+
+<h2>Notice Add</h2>
+
+<button onclick="addNotice()">Add Notice</button>
+
+<script>
+function addNotice() {
+
+    fetch("http://localhost:8080/api/notices", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            title: "घरपट्टी व पाणीपट्टी",
+            description: "सर्व नागरिकांनी आपली घरपट्टी व पाणीपट्टी वेळेवर भरावी."
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        console.log(data);
+        alert("Notice Added Successfully!");
+    })
+    .catch(error => {
+        console.log(error);
+        alert("Error!");
+    });
+}
+</script>
+
+</body>
+</html>

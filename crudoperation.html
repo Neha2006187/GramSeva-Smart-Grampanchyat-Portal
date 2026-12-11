@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+<body>
+      <div class="row mt-2">
+          <div class="col-md-8 mx-auto bg-light shadow-lg mt-5 p-5">
+               <h3 class="text-center mt-3 text-info">Expense Tracker</h3>
+               <hr>
+                 <form>
+                    <input type="text" placeholder="Enter Amount"
+                     id="amount" class="form-control mt-2 p-2">
+                     <input type="text" placeholder="Enter Reason"
+                     id="reason" class="form-control mt-2 p-2">
+                     <input type="date" id="date" class="form-control mt-2 p-2">
+                     <div class="text-center mt-2">
+                        <button type="button" onclick="addExpense()">Add Expense</button>
+                        <button type="button" onclick="updateExpense()">update Expense</button>
+                     </div>
+                 </form>
+
+                  <h3 class="text-center mt-5 text primary">Expense List</h3>
+                  <table class="table mt-5 ">
+                    <thead>
+                          <tr>
+                             <th>Amount</th>
+                             <th>Reason</th>
+                             <th>Date</th>
+                             <th>Edit</th>
+                             <th>Delete</th>
+                          </tr>
+                    </thead>
+                    <tbody id="expenselist">
+                        <!----->
+                    </tbody>
+                  </table>
+             </div>
+      </div>
+
+      <script>
+        function  addExpense()
+        {
+            let amount=document.getElementById("amount").value;
+            let reason=document.getElementById("reason").value;
+            let date=document.getElementById("date").value;
+            console.log(amount);
+            console.log(reason);
+            console.log(date);
+
+            if(amount === "" || reason==="" || date==="")
+            {
+                alert("Please fill all the form fields");
+                 return;
+            } 
+            let tr=document.createElement("tr");
+            tr.innerHTML=
+            "<td>"+amount+"</td>"+
+            "<td>"+reason+"</td>"+
+            "<td>"+date+"</td>"+
+            "<td><button type='button' class='btn btn-sm btn-info'onclick='editExp(this)'>Edit</button></td>"+
+            "<td><button type='button' class='btn btn-danger btn-sm' onclick='deleteExp(this)'>Delete</button></td>"
+            document.getElementById("expenselist").appendChild(tr);
+            clearinput();
+        }
+        //--------------
+        function clearinput()
+        {
+            document.getElementById("amount").value="";
+            document.getElementById("reason").value="";
+            document.getElementById("date").value="";
+        }
+        //-----
+        function editExp(btn)
+        {
+            selectedrow=btn.parentElement.parentElement;
+            document.getElementById("amount").value=selectedrow.cells[0].innerText;
+            document.getElementById("reason").value=selectedrow.cells[1].innerText;
+            document.getElementById("date").value=selectedrow.cells[2].innerText;
+        }
+        //---------------------------
+        function updateExpense()
+        {
+            selectedrow.cells[0].innerText=document.getElementById("amount").value;
+            selectedrow.cells[1].innerText=document.getElementById("reason").value;
+            selectedrow.cells[2].innerText=document.getElementById("date").value;
+        }
+
+        //------------------
+        function deleteExp(btn)
+        {
+            row=btn.parentElement.parentElement;
+            row.remove();
+        }
+      </script>
+</body>
+</html>

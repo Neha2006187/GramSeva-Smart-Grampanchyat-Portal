@@ -1,0 +1,178 @@
+/* ================= GENERAL ================= */
+
+body {
+    background-color: #eaf6ef;
+    font-family: Arial, sans-serif;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.navbar {
+    background-color: white !important;
+}
+
+.navbar-brand {
+    color: #198754 !important;
+}
+
+.nav-link {
+    color: #333 !important;
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    color: #198754 !important;
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    width: 100%;
+    height: 500px;
+
+    background-image: url("chop.jpg");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+}
+
+
+/* Dark overlay */
+
+.hero::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(0, 0, 0, 0.30);
+}
+
+
+/* Hero content */
+
+.hero-content {
+    position: relative;
+
+    color: white;
+
+    padding: 20px;
+
+    z-index: 1;
+}
+
+
+.hero-content h5 {
+    font-size: 22px;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+
+    color: white;
+}
+
+
+.hero-content h1 {
+    font-size: 42px;
+
+    font-weight: bold;
+
+    margin-bottom: 15px;
+
+    color: white;
+}
+
+
+.hero-content p {
+    font-size: 18px;
+
+    margin-bottom: 0;
+
+    color: white;
+}
+
+
+/* ================= CARDS ================= */
+
+.card {
+    border: none;
+
+    border-radius: 10px;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+
+.card:hover {
+    transform: translateY(-2px);
+
+    transition: 0.2s;
+}
+
+
+/* ================= BUTTON ================= */
+
+.btn-success {
+    background-color: #198754;
+
+    border-color: #198754;
+}
+
+
+.btn-success:hover {
+    background-color: #157347;
+
+    border-color: #157347;
+}
+
+
+/* ================= HEADINGS ================= */
+
+.text-success {
+    color: #198754 !important;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    background-color: #198754 !important;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        height: 400px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content h5 {
+        font-size: 18px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+}
